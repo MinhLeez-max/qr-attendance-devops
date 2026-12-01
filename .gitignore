@@ -1,0 +1,50 @@
+
+# Node.js
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.example.tfvars
+*.tfplan
+crash.log
+
+# Vagrant
+.vagrant/
+
+# Ansible secrets
+vault-password.txt
+*.retry
+
+# Credentials
+*.pem
+*.key
+kubeconfig
+kubeconfig.yaml
+
+# Database backups
+backups/
+*.dump
+
+# Temporary files
+tmp/
+temp/
