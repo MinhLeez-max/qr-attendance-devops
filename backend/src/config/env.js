@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const { z } = require("zod");
@@ -12,7 +11,7 @@ const envSchema = z.object({
     .int()
     .min(1)
     .max(65535)
-    .default(3000),
+    .default(4000),
 
   DATABASE_URL: z.string().min(1),
 
@@ -23,6 +22,8 @@ const envSchema = z.object({
   QR_SERVICE_URL: z.string()
     .url()
     .default("http://localhost:3001"),
+
+  QR_INTERNAL_API_KEY: z.string().min(32),
 
   LOG_LEVEL: z.enum([
     "fatal",

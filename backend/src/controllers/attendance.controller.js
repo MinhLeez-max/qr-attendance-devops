@@ -153,11 +153,53 @@ async function getHistory(req, res) {
   });
 }
 
+const checkInSchema = z.object({
+  token: z.string()
+    .min(1)
+    .max(4096)
+});
+
+async function generateSessionQR(req, res) {
+  const sessionId = parseId(req.params.id);
+
+  const result =
+    await attendanceService.generateSessionQR(
+      sessionId,
+      req.user
+    );
+
+  return res.status(200).json({
+    success: true,
+    message: "QR code generated",
+    data: result
+  });
+}
+
+async function checkIn(req, res) {
+  const { token } = checkInSchema.parse(
+    req.body
+  );
+
+  const result =
+    await attendanceService.checkIn(
+      token,
+      req.user
+    );
+
+  return res.status(201).json({
+    success: true,
+    message: "Attendance recorded successfully",
+    data: result
+  });
+}
+
 module.exports = {
   createSession,
   getSessions,
   getSessionById,
   closeSession,
   getSessionRecords,
-  getHistory
+  getHistory,
+  generateSessionQR,
+  checkIn
 };

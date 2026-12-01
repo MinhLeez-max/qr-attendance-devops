@@ -59,4 +59,16 @@ router.get(
   asyncHandler(controller.getHistory)
 );
 
+router.post(
+  "/sessions/:id/qr",
+  authorize("ADMIN", "LECTURER"),
+  asyncHandler(controller.generateSessionQR)
+);
+
+router.post(
+  "/check-in",
+  authorize("STUDENT"),
+  asyncHandler(controller.checkIn)
+);
+
 module.exports = router;

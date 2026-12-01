@@ -1,7 +1,7 @@
 
 const prisma = require("../config/prisma");
 const AppError = require("../utils/AppError");
-
+const qrClient = require("./qrClient.service");
 const {
   buildClassScope,
   requireClassAccess
@@ -377,7 +377,165 @@ async function getHistory(user, query) {
     }
   };
 }
+async function generateSessionQR(sessionId, user) {
+  const session = await requireSessionAccess(
+    sessionId,
+    user,
+    true
+  );
 
+  if (session.status !== "OPEN") {
+    throw new AppError(
+      "Attendance session is closed",
+      409
+    );
+  }
+
+  return qrClient.generateQR(
+    session.id,
+    session.classId
+  );
+}
+async function checkIn(token, user) {
+  if (user.role !== "STUDENT") {
+    throw new AppError(
+      "Only students can check in",
+      403
+    );
+  }
+
+  const verified = await qrClient.verifyQR(token);
+
+  if (verified.valid !== true) {
+    throw new AppError("Invalid QR code", 400);
+  }
+
+  try {
+    return await prisma.$transaction(
+      async (tx) => {
+        const session =
+          await tx.attendanceSession.findUnique({
+            where: {
+              id: verified.sessionId
+            }
+          });
+
+        if (!session) {
+          throw new AppError(
+            "Attendance session not found",
+            404
+          );
+        }
+
+        if (session.status !== "OPEN") {
+          throw new AppError(
+            "Attendance session is closed",
+            409
+          );
+        }
+
+        if (session.classId !== verified.classId) {
+          throw new AppError(
+            "Invalid QR code",
+            400
+          );
+        }
+
+        const enrollment =
+          await tx.enrollment.findUnique({
+            where: {
+              studentId_classId: {
+                studentId: user.id,
+                classId: session.classId
+              }
+            }
+          });
+
+        if (!enrollment) {
+          throw new AppError(
+            "You are not enrolled in this class",
+            403
+          );
+        }
+
+        const existingRecord =
+          await tx.attendanceRecord.findFirst({
+            where: {
+              sessionId: session.id,
+              studentId: user.id
+            }
+          });
+
+        if (existingRecord) {
+          throw new AppError(
+            "You have already checked in",
+            409
+          );
+        }
+
+        const now = new Date();
+
+        const expiresAt = Date.parse(
+          verified.expiresAt
+        );
+
+        if (
+          !Number.isFinite(expiresAt) ||
+          now.getTime() >= expiresAt
+        ) {
+          throw new AppError(
+            "QR code has expired",
+            400
+          );
+        }
+
+        return tx.attendanceRecord.create({
+          data: {
+            sessionId: session.id,
+            studentId: user.id,
+            checkedAt: now
+          },
+
+          include: {
+            session: {
+              include: {
+                class: {
+                  select: {
+                    id: true,
+                    classCode: true,
+                    className: true
+                  }
+                }
+              }
+            },
+
+            student: {
+              select: {
+                id: true,
+                fullName: true,
+                studentCode: true
+              }
+            }
+          }
+        });
+      },
+
+      {
+        isolationLevel: "Serializable"
+      }
+    );
+
+  } catch (error) {
+    if (error.code === "P2002") {
+      throw new AppError(
+        "You have already checked in",
+        409
+      );
+    }
+
+    throw error;
+  }
+}
 module.exports = {
   requireSessionAccess,
   createSession,
@@ -385,5 +543,7 @@ module.exports = {
   getSessionById,
   closeSession,
   getSessionRecords,
-  getHistory
+  getHistory,
+  generateSessionQR,
+  checkIn
 };
