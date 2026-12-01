@@ -11,11 +11,16 @@ import {
 import { Link } from "react-router-dom";
 
 import { useAuth } from "../hooks/useAuth";
+import AdminDashboard from "./admin/AdminDashboard";
 
 export default function DashboardPage() {
   const { user } = useAuth();
 
   if (!user) return null;
+  
+  if (user.role === "ADMIN") {
+  return <AdminDashboard />;
+}
 
   const cards = [
     {

@@ -1,21 +1,15 @@
+import { Routes, Route } from "react-router-dom";
 
-import {
-  Routes,
-  Route
-} from "react-router-dom";
+import UsersPage from "./pages/admin/UsersPage";
+import ClassesPage from "./pages/classes/ClassesPage";
+import ClassDetailPage from "./pages/classes/ClassDetailPage";
 
 import LoginPage from "./pages/auth/LoginPage";
-
 import DashboardPage from "./pages/DashboardPage";
-
 import DashboardLayout from "./layouts/DashboardLayout";
-
 import ProtectedRoute from "./routes/ProtectedRoute";
-
 import ForbiddenPage from "./pages/ForbiddenPage";
-
 import NotFoundPage from "./pages/NotFoundPage";
-
 import LoadingScreen from "./components/LoadingScreen";
 
 import { useAuth } from "./hooks/useAuth";
@@ -27,7 +21,6 @@ function PlaceholderPage({
 }) {
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-6">
-
       <h1 className="text-2xl font-bold">
         {title}
       </h1>
@@ -35,7 +28,6 @@ function PlaceholderPage({
       <p className="text-slate-500 mt-3">
         Chức năng sẽ được xây dựng ở bài tiếp theo.
       </p>
-
     </div>
   );
 }
@@ -49,7 +41,6 @@ export default function App() {
 
   return (
     <Routes>
-
       <Route
         path="/login"
         element={<LoginPage />}
@@ -61,21 +52,27 @@ export default function App() {
       />
 
       <Route element={<ProtectedRoute />}>
-
         <Route element={<DashboardLayout />}>
 
+          {/* Dashboard */}
           <Route
             index
             element={<DashboardPage />}
           />
 
+          {/* Quản lý lớp học */}
           <Route
             path="classes"
-            element={
-              <PlaceholderPage title="Lớp học" />
-            }
+            element={<ClassesPage />}
           />
 
+          {/* Chi tiết lớp học */}
+          <Route
+            path="classes/:id"
+            element={<ClassDetailPage />}
+          />
+
+          {/* Quản lý tài khoản - ADMIN */}
           <Route
             element={
               <ProtectedRoute roles={["ADMIN"]} />
@@ -83,12 +80,11 @@ export default function App() {
           >
             <Route
               path="users"
-              element={
-                <PlaceholderPage title="Tài khoản" />
-              }
+              element={<UsersPage />}
             />
           </Route>
 
+          {/* Buổi điểm danh - ADMIN, LECTURER */}
           <Route
             element={
               <ProtectedRoute
@@ -104,6 +100,7 @@ export default function App() {
             />
           </Route>
 
+          {/* Chức năng dành cho sinh viên */}
           <Route
             element={
               <ProtectedRoute roles={["STUDENT"]} />
@@ -125,14 +122,12 @@ export default function App() {
           </Route>
 
         </Route>
-
       </Route>
 
       <Route
         path="*"
         element={<NotFoundPage />}
       />
-
     </Routes>
   );
 }

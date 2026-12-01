@@ -7,6 +7,8 @@ import type {
   ReactNode
 } from "react";
 
+import { useQueryClient } from "@tanstack/react-query";
+
 import type {
   User,
   LoginRequest
@@ -26,6 +28,8 @@ export function AuthProvider({
 }: {
   children: ReactNode;
 }) {
+  const queryClient = useQueryClient();
+
   const [user, setUser] =
     useState<User | null>(null);
 
@@ -55,6 +59,9 @@ export function AuthProvider({
       } catch {
         if (active) {
           localStorage.removeItem("accessToken");
+
+          queryClient.clear();
+
           setUser(null);
         }
 
@@ -66,6 +73,10 @@ export function AuthProvider({
     }
 
     function handleUnauthorized() {
+      localStorage.removeItem("accessToken");
+
+      queryClient.clear();
+
       setUser(null);
     }
 
@@ -84,7 +95,7 @@ export function AuthProvider({
         handleUnauthorized
       );
     };
-  }, []);
+  }, [queryClient]);
 
   async function login(
     credentials: LoginRequest
@@ -96,6 +107,9 @@ export function AuthProvider({
         "Invalid authentication response"
       );
     }
+
+    // Xóa cache của phiên đăng nhập trước
+    queryClient.clear();
 
     localStorage.setItem(
       "accessToken",
@@ -109,6 +123,9 @@ export function AuthProvider({
 
   function logout() {
     localStorage.removeItem("accessToken");
+
+    // Xóa toàn bộ Query Cache và Mutation Cache
+    queryClient.clear();
 
     setUser(null);
   }
