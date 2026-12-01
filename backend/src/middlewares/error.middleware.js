@@ -27,7 +27,15 @@ function errorMiddleware(err, req, res, next) {
     statusCode = 404;
     message = "Resource not found";
   }
+if (err.code === "P2034") {
+  statusCode = 409;
+  message = "Concurrent operation conflict. Please try again";
+}
 
+if (err.code === "P2003") {
+  statusCode = 409;
+  message = "Related data constraint violation";
+}
   if (err.type === "entity.parse.failed") {
     statusCode = 400;
     message = "Invalid JSON body";
