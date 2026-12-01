@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  LECTURER
+  STUDENT
+}
+
+enum SessionStatus {
+  OPEN
+  CLOSED
+}
+
+// ==================== USER ====================
+
+model User {
+  id           Int      @id @default(autoincrement())
+  fullName     String   @map("full_name")
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(STUDENT)
+  studentCode  String?  @unique @map("student_code")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  teachingClasses   Class[]
+  enrollments       Enrollment[]
+  attendanceRecords AttendanceRecord[]
+
+  @@map("users")
+}
+
+// ==================== CLASS ====================
+
+model Class {
+  id         Int      @id @default(autoincrement())
+  classCode  String   @unique @map("class_code")
+  className  String   @map("class_name")
+  lecturerId Int      @map("lecturer_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  lecturer User @relation(fields: [lecturerId], references: [id])
+
+  enrollments Enrollment[]
+  sessions    AttendanceSession[]
+
+  @@index([lecturerId])
+  @@map("classes")
+}
+
+// ==================== ENROLLMENT ====================
+
+model Enrollment {
+  id         Int      @id @default(autoincrement())
+  studentId  Int      @map("student_id")
+  classId    Int      @map("class_id")
+  enrolledAt DateTime @default(now()) @map("enrolled_at")
+
+  student User  @relation(fields: [studentId], references: [id])
+  class   Class @relation(fields: [classId], references: [id])
+
+  @@unique([studentId, classId])
+  @@index([classId])
+  @@map("enrollments")
+}
+
+// ==================== ATTENDANCE SESSION ====================
+
+model AttendanceSession {
+  id        Int           @id @default(autoincrement())
+  classId   Int           @map("class_id")
+  title     String
+  startTime DateTime      @default(now()) @map("start_time")
+  endTime   DateTime?     @map("end_time")
+  status    SessionStatus @default(OPEN)
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  class   Class              @relation(fields: [classId], references: [id])
+  records AttendanceRecord[]
+
+  @@index([classId, status])
+  @@map("attendance_sessions")
+}
+
+// ==================== ATTENDANCE RECORD ====================
+
+model AttendanceRecord {
+  id        Int      @id @default(autoincrement())
+  sessionId Int      @map("session_id")
+  studentId Int      @map("student_id")
+  checkedAt DateTime @default(now()) @map("checked_at")
+
+  session AttendanceSession @relation(fields: [sessionId], references: [id])
+
+  student User @relation(fields: [studentId], references: [id])
+
+  @@unique([sessionId, studentId])
+  @@index([studentId])
+  @@map("attendance_records")
+}
