@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "jest --runInBand",
+    "test": "jest --config jest.config.cjs --runInBand",
     "lint": "eslint .",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
@@ -19,11 +19,12 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "prisma:studio": "prisma studio",
-    "test:unit": "jest tests/unit --runInBand",
-    "test:api": "jest tests/api --runInBand",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage --runInBand",
-    "test:ci": "jest --ci --coverage --runInBand"
+    "test:unit": "jest --config jest.config.cjs tests/unit --runInBand",
+    "test:api": "jest --config jest.config.cjs tests/api --runInBand",
+    "test:watch": "jest --config jest.config.cjs --watch",
+    "test:coverage": "jest --config jest.config.cjs --coverage --runInBand",
+    "test:ci": "jest --config jest.config.cjs --ci --coverage --runInBand",
+    "test:integration": "jest --config jest.integration.config.cjs --runInBand"
   },
   "dependencies": {
     "@prisma/client": "6.19.0",

@@ -2,7 +2,10 @@
 module.exports = {
   testEnvironment: "node",
 
-  roots: ["<rootDir>/tests"],
+roots: [
+  "<rootDir>/tests/unit",
+  "<rootDir>/tests/api"
+],
 
   testMatch: [
     "**/*.test.js"
