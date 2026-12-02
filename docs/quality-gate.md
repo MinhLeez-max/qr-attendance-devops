@@ -108,6 +108,8 @@ A non-zero exit code must prevent subsequent deployment stages.
 
 Generated reports are excluded from Git. Each gate invocation clears the four JUnit files before running checks. If the gate stops early, reports may be absent for groups that did not run. Jenkins publishing is planned.
 
+Use the exact JUnit paths above so CI consumers can distinguish the two backend test groups. Retain JUnit XML, each application's `coverage/lcov.info` and `coverage/coverage-summary.json`, and the aggregate reports under `reports/quality/` for the run being reviewed. When sharing evidence, record the commit SHA, exit code and test totals. Review report contents for sensitive data before publication.
+
 ## 9. Quality Gate Verification
 
 | Scenario | Expected result |
