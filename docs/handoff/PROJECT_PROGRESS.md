@@ -1,5 +1,9 @@
 # Tiến độ dự án
 
+## Bài 10 – Linux và Vagrant
+
+Đã hoàn tất VM Ubuntu 22.04.3 bằng Vagrant 2.4.9 và Hyper-V. VM dùng 2 vCPU, khởi động với 2 GiB RAM và có trần 4 GiB. Đã xác minh SSH, Default Switch, quyền người dùng, Docker systemd và Compose. Cả WSL và VM Hyper-V đều qua smoke test. VM đã halt sau khi dọn stack test. [Lệnh chạy và bằng chứng](../linux-vagrant.md#lesson-10-verification)
+
 ## Bài 9 – Container Registry
 
 Đã build bốn image, push tám tag lên Distribution registry cục bộ và đối chiếu digest của từng cặp version/Git SHA. Compose pull bốn image và chạy luồng điểm danh QR thành công khi tắt local build. Nhánh `feat/container-registry` dựa trên `0e8dbe6`. TLS và xác thực remote chưa được kiểm chứng. [Bằng chứng registry](../container-registry.md#lesson-9-verification)

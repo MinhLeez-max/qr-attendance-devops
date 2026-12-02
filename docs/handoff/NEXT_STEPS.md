@@ -1,10 +1,10 @@
-# Tiếp tục Bài 10 – Linux và Vagrant
+# Tiếp tục Bài 11 – Terraform
 
 Bài 6.6 đã hoàn tất và [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đã merge vào `main` tại `3164a0d`. Kết quả nằm trong [Tiến độ dự án](PROJECT_PROGRESS.md).
 
 ## Bài tiếp theo
 
-Bài 9 đã kiểm thử build, push, pull và chạy từ registry cục bộ trên `feat/container-registry`. Kiểm tra provider ảo hóa và phiên bản Vagrant hiện có trước Bài 10. Bài 10 sẽ provisioning máy Linux, kiểm tra SSH, network, quyền, dịch vụ và khả năng chạy ứng dụng trong giới hạn RAM 16 GB. [Tài liệu registry](../container-registry.md) · [Lộ trình đến Bài 20](../DEVOPS_ROADMAP.md)
+Bài 10 đã qua kiểm thử trong VM Hyper-V trên `feat/linux-vagrant`. Bài 11 sẽ chuẩn bị Terraform provider, module, biến, output và state theo môi trường, rồi chạy `fmt`, `validate` và `plan`. VM đã halt và có thể khởi động lại khi cần. [Tài liệu Linux và Vagrant](../linux-vagrant.md) · [Lộ trình đến Bài 20](../DEVOPS_ROADMAP.md)
 
 ## Chạy lại quality gate khi cần
 

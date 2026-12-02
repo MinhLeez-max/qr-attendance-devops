@@ -44,11 +44,21 @@ Cập nhật ngày 02/12/2026. NOT_STARTED áp dụng cho bài chưa bắt đầ
 - Chưa xác minh xác thực và TLS trên registry bên ngoài. [Lệnh chạy, digest và kết quả](container-registry.md#lesson-9-verification)
 - Tiếp theo là Bài 10 Linux và Vagrant.
 
-## Bài 10–20
+## Bài 10 – COMPLETED
+
+- [x] Kiểm tra host: hypervisor hoạt động, RAM 15,8 GiB, có OpenSSH và Ubuntu WSL với Docker Compose.
+- [x] Viết `Vagrantfile`, provisioner Docker/systemd, smoke test Bash và hướng dẫn SSH cho người học.
+- [x] Kiểm tra cú pháp Ruby/Bash và chạy Compose smoke từ Ubuntu WSL. Migration mã 0, bốn dịch vụ healthy, Nginx trả đúng API và cleanup hoàn tất.
+- [x] Cài Vagrant 2.4.9, xác minh box, Default Switch và đĩa VM trên D bằng quyền Hyper-V.
+- [x] Boot VM Ubuntu 22.04.3, provision Docker/systemd, kiểm tra SSH/network/quyền và chạy Compose smoke trong VM.
+- Git dùng `feat/linux-vagrant` từ `acf77fa`. File chính gồm `Vagrantfile`, `vagrant/provision-docker.sh`, `scripts/smoke-linux.sh` và [tài liệu Bài 10](linux-vagrant.md).
+- Smoke trong VM trả mã 0, migration thành công, bốn dịch vụ healthy và Nginx trả đúng API. VM đã halt. VirtualBox chưa chạy. Windows MSI yêu cầu khởi động lại, đang hoãn. [Bằng chứng chạy thực tế](linux-vagrant.md#lesson-10-verification)
+- Tiếp theo là Bài 11 Terraform.
+
+## Bài 11–20
 
 | Bài | Trạng thái | Checklist và công việc tiếp theo | Điều kiện còn lại |
 |---|---|---|---|
-| 10 – Linux và Vagrant | NOT_STARTED | ☐ Provider, Vagrantfile, provisioning, SSH, network, quyền, system services; giới hạn tài nguyên 16 GB | VM Linux chạy ứng dụng và ghi mức sử dụng tài nguyên |
 | 11 – Terraform | NOT_STARTED | ☐ Provider, variables, outputs, modules, state và môi trường; fmt, validate, plan | Ba lệnh kiểm tra đạt và plan được rà soát trước mọi apply |
 | 12 – Ansible | NOT_STARTED | ☐ Inventory, playbooks, roles, variables/templates; provisioning, dependencies, triển khai, secrets và idempotency | Chạy playbook hai lượt và kiểm tra thay đổi lần hai |
 | 13 – Kubernetes k3s | NOT_STARTED | ☐ Cluster, namespace, Deployments/Services, ConfigMaps/Secrets, Ingress, PV, probes và resource requests/limits | Rollout, probes, truy cập, lưu trữ và smoke test đạt |

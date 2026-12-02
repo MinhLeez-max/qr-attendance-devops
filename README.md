@@ -83,3 +83,4 @@ The quality gate clears these files at the start of each run. If a step fails, l
 - [Production container images](docs/container-images.md)
 - [Run the full stack with Docker Compose](docs/docker-compose.md)
 - [Publish and run images from a registry](docs/container-registry.md)
+- [Run the stack in a Linux VM with Vagrant](docs/linux-vagrant.md)
