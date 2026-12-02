@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-02T07:56:55.769Z",
+  "passed": true,
+  "services": [
+    {
+      "service": "backend",
+      "passed": true,
+      "metrics": [
+        {
+          "metric": "statements",
+          "actual": 85.28,
+          "required": 70,
+          "passed": true
+        },
+        {
+          "metric": "branches",
+          "actual": 91.66,
+          "required": 60,
+          "passed": true
+        },
+        {
+          "metric": "functions",
+          "actual": 73.49,
+          "required": 70,
+          "passed": true
+        },
+        {
+          "metric": "lines",
+          "actual": 85.28,
+          "required": 70,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "service": "qr-service",
+      "passed": true,
+      "metrics": [
+        {
+          "metric": "statements",
+          "actual": 95.89,
+          "required": 80,
+          "passed": true
+        },
+        {
+          "metric": "branches",
+          "actual": 84.84,
+          "required": 70,
+          "passed": true
+        },
+        {
+          "metric": "functions",
+          "actual": 100,
+          "required": 80,
+          "passed": true
+        },
+        {
+          "metric": "lines",
+          "actual": 95.89,
+          "required": 80,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "service": "frontend",
+      "passed": true,
+      "metrics": [
+        {
+          "metric": "statements",
+          "actual": 64.7,
+          "required": 50,
+          "passed": true
+        },
+        {
+          "metric": "branches",
+          "actual": 58.17,
+          "required": 40,
+          "passed": true
+        },
+        {
+          "metric": "functions",
+          "actual": 56.33,
+          "required": 50,
+          "passed": true
+        },
+        {
+          "metric": "lines",
+          "actual": 65.1,
+          "required": 50,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

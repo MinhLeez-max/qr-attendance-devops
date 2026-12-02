@@ -20,13 +20,52 @@ QR_SERVICE_URL=http://qr-service:3001
 QR_TOKEN_SECRET=CHANGE_ME
 QR_EXPIRATION_SECONDS=60
 
-Vai trò	Email
-Admin	admin@example.com
-Giảng viên	lecturer@example.com
-Sinh viên 1	student1@example.com
-Sinh viên 2	student2@example.com
-Sinh viên 3	student3@example.com
-Sinh viên 4	student4@example.com
-Sinh viên 5	student5@example.com
+## Automated Testing and Quality Gate
 
-mật khẩu Attendance@123
+The project includes automated unit tests, API tests, frontend tests and PostgreSQL integration tests.
+
+### Testing Commands
+
+| Component | Command |
+|---|---|
+| Backend Lint | `npm --prefix backend run lint` |
+| Backend Tests | `npm --prefix backend run test:ci` |
+| QR Service Lint | `npm --prefix qr-service run lint` |
+| QR Service Tests | `npm --prefix qr-service run test:ci` |
+| Frontend Lint | `npm --prefix frontend run lint` |
+| Frontend Tests | `npm --prefix frontend run test:ci` |
+| Frontend Build | `npm --prefix frontend run build` |
+
+### Run Complete Quality Gate
+
+Ensure dependencies are installed and Docker is running.
+
+**Windows:**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-quality-gate.ps1
+```
+
+**Linux:**
+
+```bash
+bash scripts/run-quality-gate.sh
+```
+
+A successful execution returns exit code 0. Failed quality checks return a non-zero exit code.
+
+### Quality Reports
+
+Generated reports are available in:
+
+- `backend/coverage/`
+- `qr-service/coverage/`
+- `frontend/coverage/`
+- `reports/quality/`
+
+### Documentation
+
+- [Quality Gate Documentation](docs/quality-gate.md)
+- [Quality Gate Runbook](docs/runbooks/quality-gate-runbook.md)
+- [Coverage Baseline](docs/evidence/quality-gate/coverage-baseline.md)
+- [Jenkins Quality Gate Integration](docs/jenkins-quality-gate.md)
