@@ -21,6 +21,14 @@ roots: [
 
   testTimeout: 10000,
 
+  reporters: [
+    "default",
+    ["jest-junit", {
+      outputDirectory: "<rootDir>/test-results",
+      outputName: "unit-api.xml"
+    }]
+  ],
+
   collectCoverageFrom: [
     "src/**/*.js",
     "!src/server.js"

@@ -1,0 +1,6 @@
+# Quyết định kỹ thuật
+
+- Giữ ba ứng dụng hiện có và nâng cấp tuần tự theo [lộ trình](DEVOPS_ROADMAP.md).
+- JUnit XML đặt ở `test-results/` theo ứng dụng. Backend dùng tên riêng cho unit/API và integration; coverage giữ đường dẫn hiện có. Gate xóa bốn XML cũ khi bắt đầu để artifact phản ánh đúng lượt chạy.
+- Kiểm chứng clean checkout ở thư mục cách ly, cài từ lockfile và chạy integration tuần tự với Compose project `qr-attendance-test` trên cổng 5434.
+- Đánh dấu một bài COMPLETED sau khi kiểm chứng đủ checklist. Bài 6.6 có mốc merge cần phê duyệt.

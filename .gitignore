@@ -48,3 +48,16 @@ backups/
 # Temporary files
 tmp/
 temp/
+
+# Generated quality gate reports
+/reports/quality/
+# Automated testing
+coverage/
+test-results/
+*.tsbuildinfo
+
+# Generated quality reports
+reports/quality/
+
+# Test logs
+*.log
