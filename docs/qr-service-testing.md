@@ -1,4 +1,4 @@
-# QR Service Testing Report
+# Frontend Testing Report
 
 ## 1. Project
 
@@ -6,39 +6,41 @@ QR Attendance DevOps
 
 ## 2. Testing Technologies
 
-- Jest
-- Supertest
-- ESLint
-- Jest Code Coverage
+- Vitest
+- React Testing Library
+- TypeScript
+- jsdom
+- Mock Service Worker
+- V8 Code Coverage
 
-## 3. Test Environment
-
-- Node.js
-- NODE_ENV=test
-- Isolated test credentials
-- No PostgreSQL dependency
-- No running Backend dependency
-
-## 4. Test Cases
+## 3. Test Results
 
 | Test Group | Test Cases | Status |
 |---|---:|---|
-| QR Generation Unit Test | 5 | Pending |
-| QR Verification Unit Test | 10 | Pending |
-| QR Generate API | 8 | Pending |
-| QR Verify API | 8 | Pending |
-| Health and Metrics API | 7 | Pending |
-| Total | 38 | Pending |
+| Utility Tests | 14 | Pending |
+| Component Tests | 14 | Pending |
+| ProtectedRoute Tests | 7 | Pending |
+| API Tests | 12 | Pending |
+| LoginPage Tests | 5 | Pending |
+| Total | 52 | Pending |
 
-## 5. Security Verification
+## 4. Authentication and Authorization
 
-- JWT signature validation
-- JWT expiration validation
-- Issuer and audience validation
-- Token type validation
-- Allowed algorithm validation
-- Internal API key authentication
-- Request payload validation
+- Successful login
+- Invalid credentials
+- Authenticated user profile
+- Invalid access token handling
+- Unauthorized event dispatch
+- Role-based route protection
+
+## 5. Attendance API
+
+- Successful check-in
+- Expired QR handling
+- Duplicate attendance handling
+- Invalid QR handling
+- Attendance history retrieval
+- Unauthorized check-in rejection
 
 ## 6. Code Coverage
 
@@ -55,16 +57,17 @@ QR Attendance DevOps
 npm ci
 npm run lint
 npm run test:ci
+npm run build
 ```
 
 ## 8. Known Limitations
 
-- QR tokens may be shared during their validity period.
-- Generating a new QR token does not automatically revoke previous tokens.
-- QR Service does not enforce student enrollment or attendance uniqueness.
-- Attendance business rules are enforced by the Backend and PostgreSQL.
-- Real database integration tests will be implemented in the next lesson.
+- Backend responses are simulated using MSW.
+- Physical camera scanning is not covered.
+- Full browser end-to-end testing is not covered.
+- Dashboard and classroom management components require additional coverage.
+- Frontend authorization does not replace backend authorization.
 
 ## 9. Conclusion
 
-Update the test results and coverage measurements after executing all verification commands.
+Update this report with actual test results and coverage measurements after running the verification commands.
