@@ -24,11 +24,21 @@ Cập nhật ngày 02/12/2026. NOT_STARTED áp dụng cho bài chưa bắt đầ
 - Git dùng `feat/multi-stage-dockerfiles`, gốc `3164a0d`.
 - Kết quả, kích thước, UID và giới hạn xác minh nằm trong [bằng chứng image](container-images.md#lesson-7-verification). Tiếp theo là Bài 8 Docker Compose và điểm danh QR end-to-end.
 
-## Bài 8–20
+## Bài 8 – COMPLETED
+
+- [x] Cấu hình Compose production và development cho PostgreSQL, backend, QR Service và frontend.
+- [x] Volume PostgreSQL, network riêng, biến môi trường, health dependencies và bước Prisma migration.
+- [x] Đưa cả hai cấu hình lên healthy và chạy luồng QR end-to-end qua HTTP trên stack Compose thực tế.
+- File triển khai gồm `compose.app.yml`, `compose.app.dev.yml`, `compose.env.example`, `backend/Dockerfile`, `scripts/smoke-compose.ps1` và tài liệu.
+- `docker compose config` đạt cho cả hai cấu hình. Đã đối chiếu loopback ports, mạng database nội bộ, named volume và thứ tự migration. Parser PowerShell chấp nhận script smoke test.
+- Sau khi giải phóng ổ C và khởi động lại Docker Desktop, hai lượt smoke test tuần tự trả mã 0. PostgreSQL, QR Service, backend và frontend đều healthy, migration thành công và bản ghi điểm danh được đối chiếu qua API. [Bằng chứng và lệnh chạy](docker-compose.md#lesson-8-verification)
+- Smoke test dùng PostgreSQL tmpfs. Chưa chạy kiểm thử độ bền named volume qua lần tạo lại container hoặc kiểm thử camera trình duyệt.
+- Git dùng `feat/docker-compose` từ `7efe8f7`. Tiếp theo là Bài 9.
+
+## Bài 9–20
 
 | Bài | Trạng thái | Checklist và công việc tiếp theo | Điều kiện còn lại |
 |---|---|---|---|
-| 8 – Docker Compose | NOT_STARTED | ☐ PostgreSQL và ba ứng dụng; networks, volumes, biến môi trường, health/dependencies; cấu hình dev/prod; giao tiếp và QR E2E | Bring-up cô lập, smoke test từng service và check-in QR |
 | 9 – Container Registry | NOT_STARTED | ☐ Chọn registry; tên image; tag theo version/SHA; build, push, pull; credentials | Pull theo tag hoặc digest và chạy từ registry được phê duyệt |
 | 10 – Linux và Vagrant | NOT_STARTED | ☐ Provider, Vagrantfile, provisioning, SSH, network, quyền, system services; giới hạn tài nguyên 16 GB | VM Linux chạy ứng dụng và ghi mức sử dụng tài nguyên |
 | 11 – Terraform | NOT_STARTED | ☐ Provider, variables, outputs, modules, state và môi trường; fmt, validate, plan | Ba lệnh kiểm tra đạt và plan được rà soát trước mọi apply |

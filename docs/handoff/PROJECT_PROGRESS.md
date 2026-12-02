@@ -1,5 +1,9 @@
 # Tiến độ dự án
 
+## Bài 8 – Docker Compose
+
+Cấu hình production và development đều qua kiểm tra tĩnh và smoke test trên `feat/docker-compose`. Sau khi khởi động lại Docker Desktop và build mới, migration thành công, cả bốn dịch vụ healthy và luồng tạo phiên, phát QR, điểm danh, chặn trùng, đọc lịch sử và đóng phiên qua Nginx đều đạt. [Chi tiết Bài 8](../docker-compose.md#lesson-8-verification)
+
 ## Bài 7 – Multi-stage Dockerfile
 
 Ba image build thành công và đều báo healthy khi chạy trên mạng thử nghiệm cô lập. Đã kiểm tra non-root, Nginx phục vụ tài nguyên và route SPA, và proxy `/api/` trả JSON từ backend. Build lặp lại có cache hit. Nhánh cục bộ là `feat/multi-stage-dockerfiles`, gốc `3164a0d`. [Bằng chứng kiểm thử image](../container-images.md#lesson-7-verification)

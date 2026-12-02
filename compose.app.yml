@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -h 127.0.0.1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  migrate:
+    build:
+      context: ./backend
+      target: migrations
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+    networks: [database]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  qr-service:
+    build: ./qr-service
+    restart: unless-stopped
+    environment:
+      QR_TOKEN_SECRET: ${QR_TOKEN_SECRET:?Set QR_TOKEN_SECRET}
+      INTERNAL_API_KEY: ${QR_INTERNAL_API_KEY:?Set QR_INTERNAL_API_KEY}
+      QR_EXPIRATION_SECONDS: ${QR_EXPIRATION_SECONDS:-60}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    networks: [app]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      QR_SERVICE_URL: http://qr-service:3001
+      QR_INTERNAL_API_KEY: ${QR_INTERNAL_API_KEY:?Set QR_INTERNAL_API_KEY}
+      CORS_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    networks: [app, database]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      qr-service:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-8080}:8080"
+    networks: [app]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+
+networks:
+  app:
+  database:
+    internal: true

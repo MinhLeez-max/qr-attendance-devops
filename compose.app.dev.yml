@@ -1,0 +1,16 @@
+services:
+  postgres:
+    ports:
+      - "127.0.0.1:${DEV_POSTGRES_PORT:-5436}:5432"
+    networks: [database, dev-access]
+
+  backend:
+    ports:
+      - "127.0.0.1:${DEV_BACKEND_PORT:-4000}:4000"
+
+  qr-service:
+    ports:
+      - "127.0.0.1:${DEV_QR_PORT:-3001}:3001"
+
+networks:
+  dev-access:

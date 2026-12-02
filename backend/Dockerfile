@@ -3,13 +3,20 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
-RUN --mount=type=cache,target=/root/.npm npm ci && npm run db:generate && npm prune --omit=dev
+RUN --mount=type=cache,target=/root/.npm npm ci && npm run db:generate
+
+FROM build AS migrations
+USER node
+CMD ["node", "node_modules/prisma/build/index.js", "migrate", "deploy"]
+
+FROM build AS production-dependencies
+RUN --mount=type=cache,target=/root/.npm npm prune --omit=dev
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production PORT=4000
-COPY --from=build /app/node_modules ./node_modules
+COPY --from=production-dependencies /app/node_modules ./node_modules
 COPY package.json ./
 COPY src ./src
 USER node

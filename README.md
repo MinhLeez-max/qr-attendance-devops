@@ -81,3 +81,4 @@ The quality gate clears these files at the start of each run. If a step fails, l
 - [Coverage Baseline](docs/evidence/quality-gate/coverage-baseline.md)
 - [Jenkins Quality Gate Integration](docs/jenkins-quality-gate.md)
 - [Production container images](docs/container-images.md)
+- [Run the full stack with Docker Compose](docs/docker-compose.md)
