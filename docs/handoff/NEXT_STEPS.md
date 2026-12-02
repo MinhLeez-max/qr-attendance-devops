@@ -1,10 +1,10 @@
-# Tiếp tục Bài 11 – Terraform
+# Tiếp tục Bài 12 – Ansible
 
 Bài 6.6 đã hoàn tất và [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đã merge vào `main` tại `3164a0d`. Kết quả nằm trong [Tiến độ dự án](PROJECT_PROGRESS.md).
 
 ## Bài tiếp theo
 
-Bài 10 đã qua kiểm thử trong VM Hyper-V trên `feat/linux-vagrant`. Bài 11 sẽ chuẩn bị Terraform provider, module, biến, output và state theo môi trường, rồi chạy `fmt`, `validate` và `plan`. VM đã halt và có thể khởi động lại khi cần. [Tài liệu Linux và Vagrant](../linux-vagrant.md) · [Lộ trình đến Bài 20](../DEVOPS_ROADMAP.md)
+Bài 11 đã kiểm chứng hai plan Terraform cục bộ trên `feat/terraform`. Bài 12 sẽ chuẩn bị inventory, playbook, role và template, rồi kiểm tra triển khai và idempotency trên Linux. VM Hyper-V đã halt sau Bài 10. [Tài liệu Terraform](../terraform.md) · [Lộ trình đến Bài 20](../DEVOPS_ROADMAP.md)
 
 ## Chạy lại quality gate khi cần
 

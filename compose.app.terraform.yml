@@ -1,0 +1,13 @@
+networks:
+  app:
+    name: ${TF_APP_NETWORK:?Set TF_APP_NETWORK}
+    external: true
+  database:
+    internal: !reset null
+    name: ${TF_DATABASE_NETWORK:?Set TF_DATABASE_NETWORK}
+    external: true
+
+volumes:
+  postgres_data:
+    name: ${TF_POSTGRES_VOLUME:?Set TF_POSTGRES_VOLUME}
+    external: true

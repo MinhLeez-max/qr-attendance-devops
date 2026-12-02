@@ -55,11 +55,19 @@ Cập nhật ngày 02/12/2026. NOT_STARTED áp dụng cho bài chưa bắt đầ
 - Smoke trong VM trả mã 0, migration thành công, bốn dịch vụ healthy và Nginx trả đúng API. VM đã halt. VirtualBox chưa chạy. Windows MSI yêu cầu khởi động lại, đang hoãn. [Bằng chứng chạy thực tế](linux-vagrant.md#lesson-10-verification)
 - Tiếp theo là Bài 11 Terraform.
 
-## Bài 11–20
+## Bài 11 – COMPLETED
+
+- [x] Provider Docker, module dùng chung, biến endpoint, output cho Compose và hai root có local state riêng.
+- [x] `fmt -check`, `validate` và hai plan đều đạt. Mỗi plan trả mã 2 với 3 tạo, 0 sửa, 0 xóa. Kiểm tra JSON xác nhận tên dev/staging khác nhau và mạng database nội bộ.
+- [x] Compose đọc được mapping external network và volume cho cả hai môi trường. Kiểm tra dừng ở plan.
+- File chính gồm `terraform/modules/compose-platform/main.tf`, cấu hình và lockfile tại `terraform/environments/{dev,staging}`, cùng `compose.app.terraform.yml`.
+- Git dùng `feat/terraform` từ `5a18293`. [Lệnh chạy và bằng chứng](terraform.md#lesson-11-verification)
+- Chưa kiểm chứng gắn tài nguyên Terraform vào stack đang chạy. Tiếp theo là Bài 12 Ansible.
+
+## Bài 12–20
 
 | Bài | Trạng thái | Checklist và công việc tiếp theo | Điều kiện còn lại |
 |---|---|---|---|
-| 11 – Terraform | NOT_STARTED | ☐ Provider, variables, outputs, modules, state và môi trường; fmt, validate, plan | Ba lệnh kiểm tra đạt và plan được rà soát trước mọi apply |
 | 12 – Ansible | NOT_STARTED | ☐ Inventory, playbooks, roles, variables/templates; provisioning, dependencies, triển khai, secrets và idempotency | Chạy playbook hai lượt và kiểm tra thay đổi lần hai |
 | 13 – Kubernetes k3s | NOT_STARTED | ☐ Cluster, namespace, Deployments/Services, ConfigMaps/Secrets, Ingress, PV, probes và resource requests/limits | Rollout, probes, truy cập, lưu trữ và smoke test đạt |
 | 14 – Staging và Production | NOT_STARTED | ☐ Môi trường riêng, config/secrets, Helm hoặc Kustomize khi phù hợp, chiến lược deploy và smoke | Staging được kiểm thử; production thực hiện sau phê duyệt |

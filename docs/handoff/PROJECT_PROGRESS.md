@@ -1,5 +1,9 @@
 # Tiến độ dự án
 
+## Bài 11 – Terraform
+
+Đã xác minh hai root Terraform `dev` và `staging` trên `feat/terraform`. Cả hai qua `fmt -check`, `validate` và `plan`; mỗi plan có hai network và một volume, không có sửa hoặc xóa. Đã kiểm tra mapping external qua Compose. Chưa thực hiện apply. [Lệnh chạy và kết quả](../terraform.md#lesson-11-verification)
+
 ## Bài 10 – Linux và Vagrant
 
 Đã hoàn tất VM Ubuntu 22.04.3 bằng Vagrant 2.4.9 và Hyper-V. VM dùng 2 vCPU, khởi động với 2 GiB RAM và có trần 4 GiB. Đã xác minh SSH, Default Switch, quyền người dùng, Docker systemd và Compose. Cả WSL và VM Hyper-V đều qua smoke test. VM đã halt sau khi dọn stack test. [Lệnh chạy và bằng chứng](../linux-vagrant.md#lesson-10-verification)
