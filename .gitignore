@@ -48,3 +48,6 @@ backups/
 # Temporary files
 tmp/
 temp/
+
+# Generated quality gate reports
+/reports/quality/
