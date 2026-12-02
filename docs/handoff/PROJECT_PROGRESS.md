@@ -1,8 +1,12 @@
 # Tiến độ dự án
 
+## Bài 7 – Multi-stage Dockerfile
+
+Ba image build thành công và đều báo healthy khi chạy trên mạng thử nghiệm cô lập. Đã kiểm tra non-root, Nginx phục vụ tài nguyên và route SPA, và proxy `/api/` trả JSON từ backend. Build lặp lại có cache hit. Nhánh cục bộ là `feat/multi-stage-dockerfiles`, gốc `3164a0d`. [Bằng chứng kiểm thử image](../container-images.md#lesson-7-verification)
+
 ## Bài 6.6 – JUnit XML Reports
 
-Hoàn tất cấu hình JUnit XML ngày 02/12/2026 trên nhánh `feat/automated-testing`. Bài 6.5 Quality Gate đã hoàn thành trước đó ở mốc `a09ed5e`. Trạng thái Bài 6.6 là IN_PROGRESS cho đến khi PR được merge có phê duyệt.
+Hoàn tất Bài 6.6 ngày 02/12/2026. Bài 6.5 Quality Gate đã hoàn thành trước đó ở mốc `a09ed5e`.
 
 | Nhóm test | JUnit XML | Test PASS | Statements | Branches | Functions | Lines |
 |---|---|---:|---:|---:|---:|---:|
@@ -24,4 +28,4 @@ Jenkins publish, Linux CI, quét QR bằng camera end-to-end, security scanning,
 
 Checkout riêng của `6e08a37` cài từ ba lockfile, tạo Prisma Client và chạy PowerShell gate thành công với 458/458 test. Coverage frontend branches của lượt này là 58.36%, so với 58.17% ở lượt ban đầu. Cả hai đều đạt ngưỡng 40%. Chi tiết nằm trong [bằng chứng clean checkout](../evidence/quality-gate/lesson-6.6-clean-checkout.md).
 
-Review kỹ thuật cục bộ đã hoàn tất. [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đang mở từ `feat/automated-testing` vào `main`, chờ phê duyệt merge.
+Review kỹ thuật cục bộ đã hoàn tất. [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đã merge theo phê duyệt. SHA xác minh trên `main` là `3164a0d2f64882c4e5bbb56d698dbd3ba58c0879`.

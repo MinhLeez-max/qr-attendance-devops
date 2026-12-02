@@ -1,10 +1,10 @@
-# Hoàn tất Bài 6.6 và tiếp tục Bài 7
+# Tiếp tục Bài 8 – Docker Compose
 
-Bài 6.6 đã xuất đủ bốn báo cáo JUnit XML và vượt qua kiểm thử clean checkout. Kết quả và đường dẫn báo cáo nằm trong [Tiến độ dự án](PROJECT_PROGRESS.md). [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đang chờ phê duyệt merge.
+Bài 6.6 đã hoàn tất và [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đã merge vào `main` tại `3164a0d`. Kết quả nằm trong [Tiến độ dự án](PROJECT_PROGRESS.md).
 
 ## Bài tiếp theo
 
-Sau khi được phê duyệt, kiểm tra SHA và trạng thái PR, merge rồi xác minh `main`. Tiếp tục Bài 7 trên nhánh tính năng mới từ `main`. Bài 7 gồm ba multi-stage Dockerfile, Nginx frontend, dockerignore, non-root khi phù hợp, healthcheck và kiểm thử container thực tế. [Lộ trình đến Bài 20](../DEVOPS_ROADMAP.md)
+Bài 7 đã build và smoke test đủ ba image trên `feat/multi-stage-dockerfiles`. Bài 8 sẽ ghép PostgreSQL và ba image bằng Compose, cấu hình network, volume, biến môi trường và health dependencies, rồi kiểm thử giao tiếp giữa các service và luồng điểm danh QR. [Tài liệu image](../container-images.md) · [Lộ trình đến Bài 20](../DEVOPS_ROADMAP.md)
 
 ## Chạy lại quality gate khi cần
 

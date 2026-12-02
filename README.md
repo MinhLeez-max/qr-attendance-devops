@@ -80,3 +80,4 @@ The quality gate clears these files at the start of each run. If a step fails, l
 - [Quality Gate Runbook](docs/runbooks/quality-gate-runbook.md)
 - [Coverage Baseline](docs/evidence/quality-gate/coverage-baseline.md)
 - [Jenkins Quality Gate Integration](docs/jenkins-quality-gate.md)
+- [Production container images](docs/container-images.md)
