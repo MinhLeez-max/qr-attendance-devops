@@ -76,4 +76,85 @@ describe("DataState Component", () => {
 
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
+
+describe("DataState Default Messages and Edge Cases", () => {
+  // Test 5
+  test("should display the default loading message", () => {
+    render(
+      <DataState type="loading" />,
+    );
+
+    expect(
+      screen.getByText("Đang tải dữ liệu..."),
+    ).toBeInTheDocument();
+  });
+
+  // Test 6
+  test("should display the default error message", () => {
+    render(
+      <DataState type="error" />,
+    );
+
+    expect(
+      screen.getByText("Không thể tải dữ liệu"),
+    ).toBeInTheDocument();
+  });
+
+  // Test 7
+  test("should display the default empty message", () => {
+    render(
+      <DataState type="empty" />,
+    );
+
+    expect(
+      screen.getByText("Không có dữ liệu"),
+    ).toBeInTheDocument();
+  });
+
+  // Test 8
+  test("should hide retry when no handler is provided", () => {
+    render(
+      <DataState type="error" />,
+    );
+
+    expect(
+      screen.queryByRole("button", {
+        name: "Thử lại",
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  // Test 9
+  test("should hide retry during loading", () => {
+    render(
+      <DataState
+        type="loading"
+        onRetry={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.queryByRole("button", {
+        name: "Thử lại",
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  // Test 10
+  test("should hide retry in the empty state", () => {
+    render(
+      <DataState
+        type="empty"
+        onRetry={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.queryByRole("button", {
+        name: "Thử lại",
+      }),
+    ).not.toBeInTheDocument();
+  });
+});
+
 });
