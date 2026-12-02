@@ -19,3 +19,14 @@ JWT_SECRET=CHANGE_ME
 QR_SERVICE_URL=http://qr-service:3001
 QR_TOKEN_SECRET=CHANGE_ME
 QR_EXPIRATION_SECONDS=60
+
+Vai trò	Email
+Admin	admin@example.com
+Giảng viên	lecturer@example.com
+Sinh viên 1	student1@example.com
+Sinh viên 2	student2@example.com
+Sinh viên 3	student3@example.com
+Sinh viên 4	student4@example.com
+Sinh viên 5	student5@example.com
+
+mật khẩu Attendance@123

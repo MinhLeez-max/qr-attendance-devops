@@ -1,43 +1,82 @@
+
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
-
-import UsersPage from "./pages/admin/UsersPage";
-import ClassesPage from "./pages/classes/ClassesPage";
-import ClassDetailPage from "./pages/classes/ClassDetailPage";
-
-import LoginPage from "./pages/auth/LoginPage";
-import DashboardPage from "./pages/DashboardPage";
 import DashboardLayout from "./layouts/DashboardLayout";
 import ProtectedRoute from "./routes/ProtectedRoute";
-import ForbiddenPage from "./pages/ForbiddenPage";
-import NotFoundPage from "./pages/NotFoundPage";
+
 import LoadingScreen from "./components/LoadingScreen";
-import SessionsPage from "./pages/attendance/SessionsPage";
-import ScanQRPage from "./pages/student/ScanQRPage";
-
-import AttendanceHistoryPage from "./pages/student/AttendanceHistoryPage";
-
-import SessionDetailPage from "./pages/attendance/SessionDetailPage";
+import PageLoader from "./components/PageLoader";
 
 import { useAuth } from "./hooks/useAuth";
 
-function PlaceholderPage({
-  title
-}: {
-  title: string;
-}) {
-  return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6">
-      <h1 className="text-2xl font-bold">
-        {title}
-      </h1>
+// ==============================
+// LAZY LOADING - COMMON PAGES
+// ==============================
 
-      <p className="text-slate-500 mt-3">
-        Chức năng sẽ được xây dựng ở bài tiếp theo.
-      </p>
-    </div>
-  );
-}
+const LoginPage = lazy(
+  () => import("./pages/auth/LoginPage")
+);
+
+const DashboardPage = lazy(
+  () => import("./pages/DashboardPage")
+);
+
+const ForbiddenPage = lazy(
+  () => import("./pages/ForbiddenPage")
+);
+
+const NotFoundPage = lazy(
+  () => import("./pages/NotFoundPage")
+);
+
+// ==============================
+// LAZY LOADING - ADMIN
+// ==============================
+
+const UsersPage = lazy(
+  () => import("./pages/admin/UsersPage")
+);
+
+// ==============================
+// LAZY LOADING - CLASSES
+// ==============================
+
+const ClassesPage = lazy(
+  () => import("./pages/classes/ClassesPage")
+);
+
+const ClassDetailPage = lazy(
+  () => import("./pages/classes/ClassDetailPage")
+);
+
+// ==============================
+// LAZY LOADING - ATTENDANCE
+// ==============================
+
+const SessionsPage = lazy(
+  () => import("./pages/attendance/SessionsPage")
+);
+
+const SessionDetailPage = lazy(
+  () => import("./pages/attendance/SessionDetailPage")
+);
+
+// ==============================
+// LAZY LOADING - STUDENT
+// ==============================
+
+const ScanQRPage = lazy(
+  () => import("./pages/student/ScanQRPage")
+);
+
+const AttendanceHistoryPage = lazy(
+  () => import("./pages/student/AttendanceHistoryPage")
+);
+
+// ==============================
+// APP
+// ==============================
 
 export default function App() {
   const { isLoading } = useAuth();
@@ -47,109 +86,109 @@ export default function App() {
   }
 
   return (
-    <Routes>
-      <Route
-        path="/login"
-        element={<LoginPage />}
-      />
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
 
-      <Route
-        path="/403"
-        element={<ForbiddenPage />}
-      />
+        {/* Public Routes */}
 
-      <Route element={<ProtectedRoute />}>
-        <Route element={<DashboardLayout />}>
+        <Route
+          path="/login"
+          element={<LoginPage />}
+        />
 
-          {/* Dashboard */}
-          <Route
-            index
-            element={<DashboardPage />}
-          />
+        <Route
+          path="/403"
+          element={<ForbiddenPage />}
+        />
 
-          {/* Quản lý lớp học */}
-          <Route
-            path="classes"
-            element={<ClassesPage />}
-          />
+        {/* Protected Routes */}
 
-          {/* Chi tiết lớp học */}
-          <Route
-            path="classes/:id"
-            element={<ClassDetailPage />}
-          />
+        <Route element={<ProtectedRoute />}>
 
-          {/* Quản lý tài khoản - ADMIN */}
-          <Route
-            element={
-              <ProtectedRoute roles={["ADMIN"]} />
-            }
-          >
+          <Route element={<DashboardLayout />}>
+
+            {/* Dashboard */}
+
             <Route
-              path="users"
-              element={<UsersPage />}
+              index
+              element={<DashboardPage />}
             />
-          </Route>
 
-          {/* Buổi điểm danh - ADMIN, LECTURER */}
-          <Route
-  element={
-    <ProtectedRoute roles={["ADMIN", "LECTURER"]} />
-  }
->
-  <Route
-    path="sessions"
-    element={<SessionsPage />}
-  />
+            {/* Quản lý lớp học */}
 
-  <Route
-    path="sessions/:id"
-    element={<SessionDetailPage />}
-  />
-</Route>
-<Route
-  element={
-    <ProtectedRoute roles={["STUDENT"]} />
-  }
->
-  <Route
-    path="scan"
-    element={<ScanQRPage />}
-  />
-
-  <Route
-    path="history"
-    element={<AttendanceHistoryPage />}
-  />
-</Route>
-          {/* Chức năng dành cho sinh viên */}
-          <Route
-            element={
-              <ProtectedRoute roles={["STUDENT"]} />
-            }
-          >
             <Route
-              path="scan"
+              path="classes"
+              element={<ClassesPage />}
+            />
+
+            <Route
+              path="classes/:id"
+              element={<ClassDetailPage />}
+            />
+
+            {/* ADMIN */}
+
+            <Route
               element={
-                <PlaceholderPage title="Quét mã QR" />
+                <ProtectedRoute roles={["ADMIN"]} />
               }
-            />
+            >
+              <Route
+                path="users"
+                element={<UsersPage />}
+              />
+            </Route>
+
+            {/* ADMIN & LECTURER */}
 
             <Route
-              path="history"
               element={
-                <PlaceholderPage title="Lịch sử điểm danh" />
+                <ProtectedRoute
+                  roles={["ADMIN", "LECTURER"]}
+                />
               }
-            />
+            >
+              <Route
+                path="sessions"
+                element={<SessionsPage />}
+              />
+
+              <Route
+                path="sessions/:id"
+                element={<SessionDetailPage />}
+              />
+            </Route>
+
+            {/* STUDENT */}
+
+            <Route
+              element={
+                <ProtectedRoute roles={["STUDENT"]} />
+              }
+            >
+              <Route
+                path="scan"
+                element={<ScanQRPage />}
+              />
+
+              <Route
+                path="history"
+                element={<AttendanceHistoryPage />}
+              />
+            </Route>
+
           </Route>
 
         </Route>
-      </Route>
 
-      <Route
-        path="*"
-        element={<NotFoundPage />}
-      />
-    </Routes>
+        {/* Not Found */}
+
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
+
+      </Routes>
+    </Suspense>
   );
 }

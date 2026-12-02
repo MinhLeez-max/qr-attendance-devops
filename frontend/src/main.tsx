@@ -4,6 +4,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { BrowserRouter } from "react-router-dom";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 import {
   QueryClient,
@@ -32,6 +33,7 @@ createRoot(
   document.getElementById("root")!
 ).render(
   <StrictMode>
+    <ErrorBoundary>
 
     <QueryClientProvider client={queryClient}>
 
@@ -54,5 +56,6 @@ createRoot(
 
     </QueryClientProvider>
 
+  </ErrorBoundary>
   </StrictMode>
 );

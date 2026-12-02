@@ -33,14 +33,12 @@ export default function ProtectedRoute({
     );
   }
 
-  if (
-    roles &&
-    !roles.includes(user.role)
-  ) {
-    return (
-      <Navigate to="/403" replace />
-    );
-  }
+if (
+  roles &&
+  !roles.includes(user.role)
+) {
+  return <Navigate to="/403" replace />;
+}
 
   return <Outlet />;
 }
