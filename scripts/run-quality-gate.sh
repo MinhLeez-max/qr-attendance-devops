@@ -41,6 +41,13 @@ echo "QR ATTENDANCE QUALITY GATE"
 echo "Platform: Bash"
 echo "Project: ${ROOT_DIR}"
 
+# Clear the previous run's XML, including for steps this run may never reach.
+rm -f -- \
+    "${ROOT_DIR}/backend/test-results/unit-api.xml" \
+    "${ROOT_DIR}/backend/test-results/integration.xml" \
+    "${ROOT_DIR}/qr-service/test-results/unit-api.xml" \
+    "${ROOT_DIR}/frontend/test-results/unit-component.xml"
+
 # Check required tools
 command -v node
 command -v npm

@@ -21,13 +21,13 @@ It follows the fail-fast principle: if any mandatory quality check fails, subseq
 
 ## 3. Testing Strategy
 
-| Testing component | Designed test cases |
+| Testing component | Tests passed in the Lesson 6.6 verification |
 |---|---:|
-| Backend Unit and API Tests | 53 |
+| Backend Unit and API Tests | 138 |
 | QR Service Unit and API Tests | 38 |
 | PostgreSQL Integration Tests | 31 |
-| Frontend Tests | 52 |
-| Total | 174 |
+| Frontend Tests | 251 |
+| Total | 458 |
 
 Actual executed test counts must be verified from test reports.
 
@@ -101,8 +101,12 @@ A non-zero exit code must prevent subsequent deployment stages.
 | Frontend Coverage | frontend/coverage/ |
 | JSON Coverage Report | reports/quality/coverage-report.json |
 | Markdown Coverage Report | reports/quality/coverage-report.md |
+| Backend unit/API JUnit XML | `backend/test-results/unit-api.xml` |
+| QR Service unit/API JUnit XML | `qr-service/test-results/unit-api.xml` |
+| PostgreSQL integration JUnit XML | `backend/test-results/integration.xml` |
+| Frontend JUnit XML | `frontend/test-results/unit-component.xml` |
 
-Generated reports are excluded from Git and will be archived by Jenkins.
+Generated reports are excluded from Git. Each gate invocation clears the four JUnit files before running checks. If the gate stops early, reports may be absent for groups that did not run. Jenkins publishing is planned.
 
 ## 9. Quality Gate Verification
 

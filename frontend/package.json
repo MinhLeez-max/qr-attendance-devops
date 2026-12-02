@@ -15,7 +15,7 @@
     "test:pages": "vitest run src/tests/pages",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:ci": "vitest run --coverage"
+    "test:ci": "vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=test-results/unit-component.xml"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

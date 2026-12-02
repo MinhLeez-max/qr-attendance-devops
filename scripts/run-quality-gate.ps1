@@ -30,6 +30,20 @@ try {
     Write-Host ""
     Write-Host "QR ATTENDANCE QUALITY GATE" -ForegroundColor Cyan
 
+    $junitReports = @(
+        "backend/test-results/unit-api.xml",
+        "backend/test-results/integration.xml",
+        "qr-service/test-results/unit-api.xml",
+        "frontend/test-results/unit-component.xml"
+    )
+
+    foreach ($report in $junitReports) {
+        $reportPath = Join-Path $root $report
+        if (Test-Path -LiteralPath $reportPath -PathType Leaf) {
+            Remove-Item -LiteralPath $reportPath -Force
+        }
+    }
+
     # Check required tools
     Get-Command node -ErrorAction Stop | Out-Null
     Get-Command npm.cmd -ErrorAction Stop | Out-Null

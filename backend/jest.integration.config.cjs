@@ -20,5 +20,13 @@ module.exports = {
 
   testTimeout: 30000,
 
+  reporters: [
+    "default",
+    ["jest-junit", {
+      outputDirectory: "<rootDir>/test-results",
+      outputName: "integration.xml"
+    }]
+  ],
+
   verbose: true
 };
