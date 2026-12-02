@@ -12,14 +12,23 @@ import { Link } from "react-router-dom";
 
 import { useAuth } from "../hooks/useAuth";
 import AdminDashboard from "./admin/AdminDashboard";
+import LecturerDashboard from "./lecturer/LecturerDashboard";
+import StudentDashboard from "./student/StudentDashboard";
 
 export default function DashboardPage() {
   const { user } = useAuth();
 
   if (!user) return null;
   
-  if (user.role === "ADMIN") {
+if (user.role === "ADMIN") {
   return <AdminDashboard />;
+}
+
+if (user.role === "LECTURER") {
+  return <LecturerDashboard />;
+}
+if (user.role === "STUDENT") {
+  return <StudentDashboard />;
 }
 
   const cards = [

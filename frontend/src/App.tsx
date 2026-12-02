@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 
+
 import UsersPage from "./pages/admin/UsersPage";
 import ClassesPage from "./pages/classes/ClassesPage";
 import ClassDetailPage from "./pages/classes/ClassDetailPage";
@@ -11,6 +12,12 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import ForbiddenPage from "./pages/ForbiddenPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import LoadingScreen from "./components/LoadingScreen";
+import SessionsPage from "./pages/attendance/SessionsPage";
+import ScanQRPage from "./pages/student/ScanQRPage";
+
+import AttendanceHistoryPage from "./pages/student/AttendanceHistoryPage";
+
+import SessionDetailPage from "./pages/attendance/SessionDetailPage";
 
 import { useAuth } from "./hooks/useAuth";
 
@@ -86,20 +93,35 @@ export default function App() {
 
           {/* Buổi điểm danh - ADMIN, LECTURER */}
           <Route
-            element={
-              <ProtectedRoute
-                roles={["ADMIN", "LECTURER"]}
-              />
-            }
-          >
-            <Route
-              path="sessions"
-              element={
-                <PlaceholderPage title="Buổi điểm danh" />
-              }
-            />
-          </Route>
+  element={
+    <ProtectedRoute roles={["ADMIN", "LECTURER"]} />
+  }
+>
+  <Route
+    path="sessions"
+    element={<SessionsPage />}
+  />
 
+  <Route
+    path="sessions/:id"
+    element={<SessionDetailPage />}
+  />
+</Route>
+<Route
+  element={
+    <ProtectedRoute roles={["STUDENT"]} />
+  }
+>
+  <Route
+    path="scan"
+    element={<ScanQRPage />}
+  />
+
+  <Route
+    path="history"
+    element={<AttendanceHistoryPage />}
+  />
+</Route>
           {/* Chức năng dành cho sinh viên */}
           <Route
             element={
