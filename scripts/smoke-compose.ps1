@@ -1,6 +1,15 @@
-param([switch]$Development, [switch]$NoCache)
+param(
+    [switch]$Development,
+    [switch]$NoCache,
+    [string]$RegistryImagePrefix,
+    [string]$RegistryImageTag
+)
 
 $ErrorActionPreference = 'Stop'
+$useRegistry = [bool]$RegistryImagePrefix
+if ($useRegistry -ne [bool]$RegistryImageTag -or ($useRegistry -and $NoCache)) {
+    throw 'Provide both registry parameters together and omit NoCache in registry mode.'
+}
 $root = Split-Path -Parent $PSScriptRoot
 $project = 'qr-attendance-smoke-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
 $temp = Join-Path $root 'tmp'
@@ -80,6 +89,11 @@ if ($Development) {
 $composeOptions = @('--project-name', $project, '--env-file', (Join-Path $root 'compose.env.example'),
     '-f', (Join-Path $root 'compose.app.yml'))
 if ($Development) { $composeOptions += @('-f', (Join-Path $root 'compose.app.dev.yml')) }
+if ($useRegistry) {
+    $settings.REGISTRY_IMAGE_PREFIX = $RegistryImagePrefix
+    $settings.REGISTRY_IMAGE_TAG = $RegistryImageTag
+    $composeOptions += @('-f', (Join-Path $root 'compose.app.registry.yml'))
+}
 $composeOptions += @('-f', $override)
 $previous = @{}
 foreach ($name in $settings.Keys) {
@@ -91,12 +105,16 @@ $smokePassed = $false
 try {
     Invoke-Compose config --quiet
     try {
-        $buildMode = '--build'
-        if ($NoCache) {
-            Invoke-Compose build --no-cache
-            $buildMode = '--no-build'
+        $startupOptions = @('--build')
+        if ($useRegistry) {
+            Invoke-Compose pull --policy always
+            $startupOptions = @('--no-build', '--pull', 'never')
         }
-        Invoke-Compose up -d $buildMode --wait --wait-timeout 150
+        elseif ($NoCache) {
+            Invoke-Compose build --no-cache
+            $startupOptions = @('--no-build')
+        }
+        Invoke-Compose up -d @startupOptions --wait --wait-timeout 150
     }
     catch {
         $startupError = $_

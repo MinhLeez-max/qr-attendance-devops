@@ -1,5 +1,9 @@
 # Tiến độ dự án
 
+## Bài 9 – Container Registry
+
+Đã build bốn image, push tám tag lên Distribution registry cục bộ và đối chiếu digest của từng cặp version/Git SHA. Compose pull bốn image và chạy luồng điểm danh QR thành công khi tắt local build. Nhánh `feat/container-registry` dựa trên `0e8dbe6`. TLS và xác thực remote chưa được kiểm chứng. [Bằng chứng registry](../container-registry.md#lesson-9-verification)
+
 ## Bài 8 – Docker Compose
 
 Cấu hình production và development đều qua kiểm tra tĩnh và smoke test trên `feat/docker-compose`. Sau khi khởi động lại Docker Desktop và build mới, migration thành công, cả bốn dịch vụ healthy và luồng tạo phiên, phát QR, điểm danh, chặn trùng, đọc lịch sử và đóng phiên qua Nginx đều đạt. [Chi tiết Bài 8](../docker-compose.md#lesson-8-verification)

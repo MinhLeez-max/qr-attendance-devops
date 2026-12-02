@@ -35,11 +35,19 @@ Cập nhật ngày 02/12/2026. NOT_STARTED áp dụng cho bài chưa bắt đầ
 - Smoke test dùng PostgreSQL tmpfs. Chưa chạy kiểm thử độ bền named volume qua lần tạo lại container hoặc kiểm thử camera trình duyệt.
 - Git dùng `feat/docker-compose` từ `7efe8f7`. Tiếp theo là Bài 9.
 
-## Bài 9–20
+## Bài 9 – COMPLETED
+
+- [x] Đặt tên bốn image, tag theo version và Git SHA, gắn nhãn OCI.
+- [x] Build và push tám tag vào Distribution registry cục bộ. Đối chiếu digest của cả bốn cặp tag.
+- [x] Pull bốn image và chạy Compose smoke test QR bằng chế độ tắt build.
+- Đã thêm `compose.app.registry.yml`, `scripts/publish-images.ps1`, chế độ registry trong `scripts/smoke-compose.ps1` và tài liệu. Git dùng `feat/container-registry` từ `0e8dbe6`.
+- Chưa xác minh xác thực và TLS trên registry bên ngoài. [Lệnh chạy, digest và kết quả](container-registry.md#lesson-9-verification)
+- Tiếp theo là Bài 10 Linux và Vagrant.
+
+## Bài 10–20
 
 | Bài | Trạng thái | Checklist và công việc tiếp theo | Điều kiện còn lại |
 |---|---|---|---|
-| 9 – Container Registry | NOT_STARTED | ☐ Chọn registry; tên image; tag theo version/SHA; build, push, pull; credentials | Pull theo tag hoặc digest và chạy từ registry được phê duyệt |
 | 10 – Linux và Vagrant | NOT_STARTED | ☐ Provider, Vagrantfile, provisioning, SSH, network, quyền, system services; giới hạn tài nguyên 16 GB | VM Linux chạy ứng dụng và ghi mức sử dụng tài nguyên |
 | 11 – Terraform | NOT_STARTED | ☐ Provider, variables, outputs, modules, state và môi trường; fmt, validate, plan | Ba lệnh kiểm tra đạt và plan được rà soát trước mọi apply |
 | 12 – Ansible | NOT_STARTED | ☐ Inventory, playbooks, roles, variables/templates; provisioning, dependencies, triển khai, secrets và idempotency | Chạy playbook hai lượt và kiểm tra thay đổi lần hai |

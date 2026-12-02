@@ -1,0 +1,16 @@
+services:
+  migrate:
+    build: !reset null
+    image: ${REGISTRY_IMAGE_PREFIX:?Set REGISTRY_IMAGE_PREFIX}/migrate:${REGISTRY_IMAGE_TAG:?Set REGISTRY_IMAGE_TAG}
+
+  backend:
+    build: !reset null
+    image: ${REGISTRY_IMAGE_PREFIX:?Set REGISTRY_IMAGE_PREFIX}/backend:${REGISTRY_IMAGE_TAG:?Set REGISTRY_IMAGE_TAG}
+
+  qr-service:
+    build: !reset null
+    image: ${REGISTRY_IMAGE_PREFIX:?Set REGISTRY_IMAGE_PREFIX}/qr-service:${REGISTRY_IMAGE_TAG:?Set REGISTRY_IMAGE_TAG}
+
+  frontend:
+    build: !reset null
+    image: ${REGISTRY_IMAGE_PREFIX:?Set REGISTRY_IMAGE_PREFIX}/frontend:${REGISTRY_IMAGE_TAG:?Set REGISTRY_IMAGE_TAG}
