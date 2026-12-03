@@ -1,5 +1,9 @@
 
 # Application
+
+## Triển khai bản demo công khai
+
+Xem [Cloud Deployment](docs/cloud-deployment.md) để chuẩn bị Neon, Render và Cloudflare Pages, xác minh Quality Gate và nghiệm thu HTTPS, camera, phân quyền và điểm danh. Các bước Docker cục bộ và tích hợp Jenkins vẫn sử dụng cấu hình hiện có.
 NODE_ENV=development
 API_PORT=3000
 QR_SERVICE_PORT=3001

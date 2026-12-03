@@ -45,3 +45,7 @@ Jenkins publish, Linux CI, quét QR bằng camera end-to-end, security scanning,
 Checkout riêng của `6e08a37` cài từ ba lockfile, tạo Prisma Client và chạy PowerShell gate thành công với 458/458 test. Coverage frontend branches của lượt này là 58.36%, so với 58.17% ở lượt ban đầu. Cả hai đều đạt ngưỡng 40%. Chi tiết nằm trong [bằng chứng clean checkout](../evidence/quality-gate/lesson-6.6-clean-checkout.md).
 
 Review kỹ thuật cục bộ đã hoàn tất. [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đã merge theo phê duyệt. SHA xác minh trên `main` là `3164a0d2f64882c4e5bbb56d698dbd3ba58c0879`.
+
+## Chuẩn bị cloud demo
+
+Worktree `feat/cloud-deployment` bổ sung Blueprint, cấu hình Pages và khởi tạo Neon có kiểm tra đích. Quy trình phát hành thủ công gắn với SHA đã qua Jenkins. Tài nguyên công khai và nghiệm thu điện thoại đang chờ tài khoản và phê duyệt phát hành.

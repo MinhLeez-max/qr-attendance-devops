@@ -1,5 +1,9 @@
 # Tiếp tục Bài 12 – Ansible
 
+## Cloud demo trên nhánh `feat/cloud-deployment`
+
+Theo yêu cầu triển khai cloud của người dùng, chuẩn bị bản demo riêng trên Cloudflare Pages, hai Render Web Service và Neon Free. Chạy Jenkins cho SHA phát hành trước khi tạo bản công khai. [Runbook và tiêu chí nghiệm thu](../cloud-deployment.md)
+
 Bài 6.6 đã hoàn tất và [PR #3](https://github.com/MinhLeez-max/qr-attendance-devops/pull/3) đã merge vào `main` tại `3164a0d`. Kết quả nằm trong [Tiến độ dự án](PROJECT_PROGRESS.md).
 
 ## Bài tiếp theo

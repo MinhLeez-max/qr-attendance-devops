@@ -24,10 +24,13 @@ async function main() {
 
   console.log("Starting database seed...");
 
-  const passwordHash = await bcrypt.hash(
-    demoPassword,
-    12
-  );
+  const studentPasswordHash = await bcrypt.hash(demoPassword, 12);
+  const adminPasswordHash = process.env.DEMO_ADMIN_PASSWORD
+    ? await bcrypt.hash(process.env.DEMO_ADMIN_PASSWORD, 12)
+    : studentPasswordHash;
+  const lecturerPasswordHash = process.env.DEMO_LECTURER_PASSWORD
+    ? await bcrypt.hash(process.env.DEMO_LECTURER_PASSWORD, 12)
+    : studentPasswordHash;
 
   // ==================== ADMIN ====================
 
@@ -39,7 +42,7 @@ async function main() {
     create: {
       fullName: "System Administrator",
       email: "admin@example.com",
-      passwordHash,
+      passwordHash: adminPasswordHash,
       role: "ADMIN"
     }
   });
@@ -54,7 +57,7 @@ async function main() {
     create: {
       fullName: "Nguyen Van An",
       email: "lecturer@example.com",
-      passwordHash,
+      passwordHash: lecturerPasswordHash,
       role: "LECTURER"
     }
   });
@@ -99,7 +102,7 @@ async function main() {
       update: {},
       create: {
         ...data,
-        passwordHash,
+        passwordHash: studentPasswordHash,
         role: "STUDENT"
       }
     });

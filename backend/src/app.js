@@ -153,16 +153,12 @@ app.get("/health/ready", readinessHandler);
 
 // ==================== PROMETHEUS ====================
 
-app.get("/metrics", asyncHandler(
-  async (req, res) => {
-    res.setHeader(
-      "Content-Type",
-      register.contentType
-    );
-
+if (process.env.METRICS_ENABLED !== "false") {
+  app.get("/metrics", asyncHandler(async (req, res) => {
+    res.setHeader("Content-Type", register.contentType);
     res.send(await register.metrics());
-  }
-));
+  }));
+}
 
 // ==================== API ROUTES ====================
 

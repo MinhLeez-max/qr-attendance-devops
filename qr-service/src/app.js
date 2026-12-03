@@ -74,19 +74,16 @@ app.get(
   }
 );
 
-app.get("/metrics", async (req, res, next) => {
-  try {
-    res.setHeader(
-      "Content-Type",
-      register.contentType
-    );
-
-    res.end(await register.metrics());
-
-  } catch (error) {
-    next(error);
-  }
-});
+if (process.env.METRICS_ENABLED !== "false") {
+  app.get("/metrics", async (req, res, next) => {
+    try {
+      res.setHeader("Content-Type", register.contentType);
+      res.end(await register.metrics());
+    } catch (error) {
+      next(error);
+    }
+  });
+}
 
 // ==================== QR API ====================
 
